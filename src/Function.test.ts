@@ -43,13 +43,13 @@ describe('Function', () => {
         new Function(stack, 'TestFunction', {
             code: Code.fromInline('exports.handler = async () => ({ statusCode: 200 })'),
             name: 'test-function',
-            runtime: Runtime.NODEJS_22_X,
+            runtime: Runtime.NODEJS_26_X,
             stack: { id: 'test', tags: [] },
         });
 
         const template = Template.fromStack(stack);
         template.hasResourceProperties('AWS::Lambda::Function', {
-            Runtime: 'nodejs22.x',
+            Runtime: 'nodejs26.x',
         });
     });
 
