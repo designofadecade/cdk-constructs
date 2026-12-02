@@ -7,7 +7,7 @@ CDK construct for creating AWS Lambda functions with best practices built-in.
 - Support for both inline code and NodejsFunction with bundling
 - Automatic VPC security group creation
 - ARM64 architecture by default
-- Node.js 24.x runtime
+- Node.js 24.x runtime by default (`runtime` chooses another)
 - ESM output format
 - Asset copying support
 - Function URL support
@@ -439,6 +439,7 @@ const fn = new Function(this, 'S3Function', {
 | `environment` | `Record<string, string>` | - | Environment variables |
 | `memorySize` | `number` | 512 | Memory in MB |
 | `timeoutSeconds` | `number` | 30 | Timeout in seconds |
+| `runtime` | `Runtime` | `Runtime.NODEJS_24_X` | Lambda runtime |
 | `assets` | `Array<string \| AssetConfig>` | - | Additional assets to bundle |
 | `fixCsjDynamicImportIssue` | `boolean` | false | Add CJS import fix banner |
 | `url` / `functionUrl` | `FunctionUrlConfig` | - | Function URL configuration |

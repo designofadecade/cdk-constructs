@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { App, Stack } from 'aws-cdk-lib';
 import { Template, Match } from 'aws-cdk-lib/assertions';
 import { Vpc } from 'aws-cdk-lib/aws-ec2';
-import { Code, LambdaInsightsVersion, LayerVersion } from 'aws-cdk-lib/aws-lambda';
+import { Code, LambdaInsightsVersion, LayerVersion, Runtime } from 'aws-cdk-lib/aws-lambda';
 import { Function } from '../src/Function.js';
 
 describe('Function', () => {
@@ -33,6 +33,23 @@ describe('Function', () => {
         const template = Template.fromStack(stack);
         template.hasResourceProperties('AWS::Lambda::Function', {
             Runtime: 'nodejs24.x',
+        });
+    });
+
+    it('uses the runtime it is given', () => {
+        const app = new App();
+        const stack = new Stack(app, 'TestStack');
+
+        new Function(stack, 'TestFunction', {
+            code: Code.fromInline('exports.handler = async () => ({ statusCode: 200 })'),
+            name: 'test-function',
+            runtime: Runtime.NODEJS_22_X,
+            stack: { id: 'test', tags: [] },
+        });
+
+        const template = Template.fromStack(stack);
+        template.hasResourceProperties('AWS::Lambda::Function', {
+            Runtime: 'nodejs22.x',
         });
     });
 

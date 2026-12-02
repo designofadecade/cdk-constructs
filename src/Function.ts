@@ -116,6 +116,11 @@ export interface FunctionProps {
     readonly timeoutSeconds?: number;
 
     /**
+     * Optional Lambda runtime (default: Runtime.NODEJS_24_X)
+     */
+    readonly runtime?: Runtime;
+
+    /**
      * Optional inline code (takes precedence over entry)
      */
     readonly code?: Code;
@@ -243,7 +248,7 @@ export interface CodeFromBucketProps {
  * - Support for both inline code and NodejsFunction with bundling
  * - Automatic VPC security group creation
  * - ARM64 architecture by default
- * - Node.js 24.x runtime
+ * - Node.js 24.x runtime by default (`runtime` chooses another)
  * - ESM output format
  * - Asset copying support
  * - Function URL support
@@ -346,7 +351,7 @@ export class Function extends Construct {
                     : this.#securityGroup
                         ? [this.#securityGroup]
                         : undefined,
-                runtime: Runtime.NODEJS_24_X,
+                runtime: props.runtime ?? Runtime.NODEJS_24_X,
                 handler: 'index.handler',
                 code: props.code,
                 architecture: Architecture.ARM_64,
@@ -418,7 +423,7 @@ export class Function extends Construct {
                     : this.#securityGroup
                         ? [this.#securityGroup]
                         : undefined,
-                runtime: Runtime.NODEJS_24_X,
+                runtime: props.runtime ?? Runtime.NODEJS_24_X,
                 entry: entryPath,
                 architecture: Architecture.ARM_64,
                 memorySize: props.memorySize ?? 512,
